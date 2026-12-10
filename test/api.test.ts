@@ -160,3 +160,15 @@ test('simultaneous requests cannot oversell and bookings survive a restart', asy
   assert.ok((await request('GET', '/bookings/me', 200, winner)).some(item => item.eventId === target.id));
   assert.equal((await request('GET', '/events', 200, winner)).find(item => item.id === target.id).seats, 0);
 });
+
+test('an admin edit with stale availability cannot undo a concurrent booking', async () => {
+  const target = await create('STALE');
+  await request('POST', '/events/' + target.id + '/book', 201, buyer, { tickets: 1 });
+  await request('PUT', '/events/' + target.id, 409, admin, {
+    ...event, code: target.code, expectedSeats: target.seats,
+  });
+  const updated = await request('PUT', '/events/' + target.id, 200, admin, {
+    ...event, code: target.code, name: 'Updated name', seats: 4, expectedSeats: 4,
+  });
+  assert.equal(updated.seats, 4);
+});

@@ -102,6 +102,9 @@ export function createApp({ path, secret, adminEmail, adminPassword, now = Date.
     SELECT b.*, e.name, e.starts_at FROM bookings b JOIN events e ON e.id = b.event_id
   `;
 
+  const bookingById = db.prepare(bookingDetails + ' WHERE b.id = ?');
+  const bookingsByUser = db.prepare(bookingDetails + ' WHERE b.user_id = ? ORDER BY b.id DESC');
+
   api.get('/events', (_req, res) => {
     const rows = db.prepare('SELECT * FROM events WHERE deleted = 0 AND starts_at > ? ORDER BY starts_at, id').all(now());
     res.json(rows.map(eventJson));
@@ -195,19 +198,18 @@ export function createApp({ path, secret, adminEmail, adminPassword, now = Date.
         INSERT INTO bookings (user_id, event_id, tickets, total_cents, booked_at)
         VALUES (?, ?, ?, ?, ?) RETURNING id
       `).get(res.locals.user.id, event.id, tickets, tickets * event.price_cents, bookedAt);
-      return db.prepare(bookingDetails + ' WHERE b.id = ?').get(inserted.id);
+      return bookingById.get(inserted.id);
     });
     res.status(201).json(bookingJson(booking));
   });
 
   api.get('/bookings/me', (_req, res) => {
-    res.json(db.prepare(bookingDetails + ' WHERE b.user_id = ? ORDER BY b.id DESC')
-      .all(res.locals.user.id).map(bookingJson));
+    res.json(bookingsByUser.all(res.locals.user.id).map(bookingJson));
   });
 
   api.post('/bookings/:id/cancel', (req, res) => {
     const cancelled = transaction(db, () => {
-      const booking = db.prepare(bookingDetails + ' WHERE b.id = ?').get(req.params.id);
+      const booking = bookingById.get(req.params.id);
       if (!booking) throw new HttpError(404, 'Booking was not found.');
       if (booking.user_id !== res.locals.user.id) throw new HttpError(403, 'Only the booking owner can cancel it.');
       if (booking.status === 'cancelled') throw new HttpError(409, 'This booking is already cancelled.');

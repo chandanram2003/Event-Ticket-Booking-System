@@ -63,7 +63,12 @@ function FilterForm({ onFilter }) {
   function apply(event) {
     event.preventDefault();
     const entries = [...new FormData(event.currentTarget)].map(([name, value]) => [name, value.trim()])
-      .filter(([, value]) => value);
+      .filter(([, value]) => value)
+      .map(([name, value]) => {
+        if (name === 'from') return [name, new Date(value + 'T00:00:00').toISOString()];
+        if (name === 'to') return [name, new Date(value + 'T23:59:59.999').toISOString()];
+        return [name, value];
+      });
     onFilter(new URLSearchParams(entries).toString());
   }
   return <form ref={form} className="panel filters" onSubmit={apply}>
@@ -237,7 +242,11 @@ function Dashboard({ session, onLogout }) {
     if (kind === 'create' || kind === 'edit') {
       url = kind === 'create' ? '/events' : path;
       method = kind === 'create' ? 'POST' : 'PUT';
-      body = { ...fields, startsAt: new Date(fields.startsAt).toISOString(), price: Number(fields.price), seats: Number(fields.seats) };
+      body = {
+        ...fields, startsAt: new Date(fields.startsAt).toISOString(), price: Number(fields.price),
+        seats: Number(fields.seats),
+      };
+      if (kind === 'edit') body.expectedSeats = item.seats;
     } else if (kind === 'book') {
       url += '/book';
       body = { tickets: Number(fields.tickets) };
@@ -254,6 +263,7 @@ function Dashboard({ session, onLogout }) {
       await api(url, { token: session.token, method, body });
     } catch (cause) {
       if (cause.status === 401) onLogout();
+      if (cause.status === 409) setRevision(value => value + 1);
       throw cause;
     }
     const notices = {

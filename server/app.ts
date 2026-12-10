@@ -138,8 +138,12 @@ export function createApp({ path, secret, adminEmail, adminPassword, now = Date.
 
   api.put('/events/:id', adminOnly, (req, res) => {
     const values = eventInput(req.body ?? {});
+    const expected = req.body?.expectedSeats;
     const updated = transaction(db, () => {
       const event = findEvent(req.params.id);
+      if (expected !== undefined && count(expected, 'Previously available seats', 0) !== event.seats) {
+        throw new HttpError(409, 'Availability changed. Close this form and refresh the event before editing.');
+      }
       assertUniqueCode(values[0], event.id);
       const active = reservedSeats(event.id);
       if (values[6] + active > maxSeats) throw new HttpError(400, 'Event capacity exceeds the seat limit.');

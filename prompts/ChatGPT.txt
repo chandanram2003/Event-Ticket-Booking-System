@@ -1,0 +1,612 @@
+Event Ticket Booking System Incubyte Assessment(1).pdf
+PDF
+I’m building an Event Ticket Booking System. Here are the requirements (pdf attached). Explain the user and admin flows in simple English.
+Event Ticket Booking System
+Think of this project as a simple version of BookMyShow, where users can book tickets for events and admins can manage those events.
+
+There are two roles in this application.
+
+User – Searches for events, books tickets and cancels bookings.
+Admin – Creates, updates, deletes events and manages available seats.
+1. User Flow
+Step 1 – Register and Login
+A new user creates an account.
+An existing user logs in using their credentials.
+After successful login, the user reaches the dashboard.
+Step 2 – View Upcoming Events
+The dashboard displays all upcoming events.
+
+For example,
+
+Event	Venue	Price	Available Seats
+Music Concert	Noida	₹500	100
+Tech Conference	Delhi	₹300	50
+Cricket Match	Gurgaon	₹800	200
+Step 3 – Search and Filter Events
+Users can search or filter events using the following options.
+
+Event name
+Venue
+Category
+Date range
+Price range
+Step 4 – Book Tickets
+The user clicks the Book button and chooses the number of tickets.
+
+For example,
+
+Available seats = 100
+Ticket price = ₹500
+Requested tickets = 3
+Total price = ₹1,500
+Remaining seats = 97
+The system confirms the booking and saves it in the database.
+
+Booking rules
+
+The ticket quantity must be a whole number greater than zero.
+Users cannot book more tickets than available seats.
+Users cannot book an event that has already started.
+The Book button should be disabled for sold-out or started events.
+Failed bookings must not change seat availability.
+tep 5 – My Bookings
+Users can view their own bookings.
+Event	Tickets	Total Price	Status
+Music Concert	3	₹1,500	Confirmed
+Tech Conference	2	₹600	Cancelled
+
+
+Step 6 – Cancel Booking
+Users can cancel their booking before the event starts.
+
+For example, if the user cancels the previous booking of three tickets, available seats increase from 97 to 100.
+
+Cancellation rules
+- Users can cancel only their own bookings.
+- A booking cannot be cancelled twice.
+- Cancellation is allowed only before the event starts.
+- The booking status changes to Cancelled.
+- Cancelled tickets become available again.
+2. Admin Flow
+Step 1 – Admin Login
+The admin logs in and accesses the admin dashboard.
+Step 2 – Add Event
+The admin creates a new event by entering the following details.
+Field	Example
+Event Code	EVT101
+Event Name	Music Concert
+Venue	Noida
+Category	Concert
+Date	25 December 2026
+Time	6 PM
+Ticket Price	₹500
+Available Seats	100
+
+
+Every event must have a unique ID and a unique event code.
+
+Step 3 – Update Event
+The admin can update event details such as the name, venue, date, time and ticket price.
+
+If the admin changes the ticket price from ₹500 to ₹700, existing bookings must retain their original total price.
+Step 4 – Add Seats
+The admin can increase the number of available seats.
+
+For example,
+- Current available seats = 100
+- Additional seats = 50
+- New available seats = 150
+Step 5 – Delete Event
+The admin can delete an event. The PDF does not specify how existing bookings should be handled when an event is deleted, so this needs a design decision.
+3. Complete Application Flow
+#chatgpt-mermaid-_r_5pu_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_5pu_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_5pu_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_5pu_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_5pu_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_5pu_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_5pu_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_5pu_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_5pu_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_5pu_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_5pu_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_5pu_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_5pu_ p{margin:0;}#chatgpt-mermaid-_r_5pu_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_5pu_ .label text,#chatgpt-mermaid-_r_5pu_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .node rect,#chatgpt-mermaid-_r_5pu_ .node circle,#chatgpt-mermaid-_r_5pu_ .node ellipse,#chatgpt-mermaid-_r_5pu_ .node polygon,#chatgpt-mermaid-_r_5pu_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .rough-node .label text,#chatgpt-mermaid-_r_5pu_ .node .label text,#chatgpt-mermaid-_r_5pu_ .image-shape .label,#chatgpt-mermaid-_r_5pu_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_5pu_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .rough-node .label,#chatgpt-mermaid-_r_5pu_ .node .label,#chatgpt-mermaid-_r_5pu_ .image-shape .label,#chatgpt-mermaid-_r_5pu_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_5pu_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_5pu_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_5pu_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_5pu_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_5pu_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_5pu_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_5pu_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_5pu_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_5pu_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_5pu_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_5pu_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_5pu_ .icon-shape,#chatgpt-mermaid-_r_5pu_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_5pu_ .icon-shape p,#chatgpt-mermaid-_r_5pu_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_5pu_ .icon-shape .label rect,#chatgpt-mermaid-_r_5pu_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_5pu_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_5pu_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_5pu_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_5pu_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_5pu_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_5pu_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_5pu_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_5pu_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_5pu_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_5pu_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_5pu_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_5pu_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_5pu_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_5pu_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_5pu_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .node rect,#chatgpt-mermaid-_r_5pu_ .node circle,#chatgpt-mermaid-_r_5pu_ .node ellipse,#chatgpt-mermaid-_r_5pu_ .node polygon,#chatgpt-mermaid-_r_5pu_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_5pu_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_5pu_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_5pu_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_5pu_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_5pu_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}LoginCheck RoleUser DashboardAdmin DashboardSearch and Filter EventsSelect EventChoose Ticket QuantityValid Booking?Confirm BookingShow ErrorMy BookingsCancel Eligible Booking
+Cancel Eligible BookingAdd EventUpdate EventDelete EventAdd SeatsUserAdminYesNo
+4. Pages Required
+Page	Access
+Register	Public
+Login	Public
+Event Dashboard	Logged-in users
+Search and Filter	Logged-in users
+Book Tickets	Logged-in users
+My Bookings	Logged-in users
+Admin Dashboard	Admin
+Add Event	Admin
+Update Event	Admin
+Manage Seats	Admin
+Important: According to your assessment PDF, a payment gateway, QR code, email notification and individual seat selection are not required. You can focus on authentication, event management, ticket booking, cancellation and automated testing using TDD.
+
+Help me plan this project using TypeScript, Express, and SQLite. Break it into small milestones, starting with registration and ending with booking and cancellation. For each milestone, tell me what to build and what to test.
+Worked for 6s
+Event Ticket Booking System – Development Plan
+We will build this project step by step using Test-Driven Development (TDD), as required in the assessment.
+1. Technology Stack
+Technology	Purpose
+TypeScript	Type-safe development
+Node.js	Backend runtime
+Express.js	REST API development
+SQLite	Database
+JWT	Authentication
+bcryptjs	Password hashing
+Vitest	Automated testing
+Supertest	API testing
+React.js + Vite	Frontend
+Tailwind CSS	UI styling
+2. Development Milestones
+Milestone 1 – User Registration
+What to build
+- Set up Express and TypeScript.
+- Connect SQLite using a persistent database file.
+- Create the users table.
+- Validate name, email and password.
+- Hash passwords before storing them.
+- Assign the default role as user.
+API
+
+POST /api/auth/register
+
+What to test
+- ✅ Register a user with valid details.
+- ✅ Reject duplicate emails.
+- ✅ Reject missing required fields.
+- ✅ Reject invalid email formats.
+- ✅ Ensure passwords are hashed.
+- ✅ Prevent users from registering themselves as admins.
+Milestone 2 – User Login and Authentication
+What to build
+- Verify email and password.
+- Generate a JWT token.
+- Create authentication middleware.
+- Create admin authorization middleware.
+- Provide an initial admin account through a seed script.
+API
+
+POST /api/auth/login
+
+What to test
+- ✅ Login with correct credentials.
+- ✅ Reject incorrect passwords.
+- ✅ Reject unregistered emails.
+- ✅ Return a valid JWT token.
+- ✅ Reject requests without a token.
+- ✅ Reject invalid or expired tokens.
+
+Milestone 3 – Create Event
+What to build
+- Create the events table.
+- Allow admins to create events.
+- Validate event details.
+- Ensure event codes are unique.
+API
+
+POST /api/events
+
+What to test
+- ✅ Admin can create an event.
+- ✅ Normal users cannot create events.
+- ✅ Reject duplicate event codes.
+- ✅ Reject missing event details.
+- ✅ Reject negative prices and seat counts.
+Milestone 4 – View Upcoming Events
+What to build
+- Fetch upcoming events from SQLite.
+- Exclude events that have already started.
+- Display event details and available seats.
+API
+
+GET /api/events
+
+What to test
+- ✅ Return upcoming events.
+- ✅ Exclude past events.
+- ✅ Return an empty array when no events exist.
+- ✅ Reject unauthenticated requests.
+- ✅ Include upcoming sold-out events with zero available seats.
+Milestone 5 – Search and Filter Events
+What to build
+
+Allow users to search events by name, venue, category, date range and price range.
+
+API
+
+GET /api/events/search
+
+Example request:
+GET /api/events/search?venue=Noida&minPrice=200&maxPrice=1000
+
+What to test
+- ✅ Search by event name.
+- ✅ Filter by venue and category.
+- ✅ Filter by date range.
+- ✅ Filter by price range, including boundary values.
+- ✅ Combine multiple filters.
+- ✅ Return an empty array when nothing matches.
+Milestone 6 – Update and Delete Events
+What to build
+- Allow admins to update event details.
+- Allow admins to delete events.
+- Check event code uniqueness during updates.
+- Define how deletion works for events with existing bookings.
+APIs
+PUT /api/events/:id
+DELETE /api/events/:id
+
+What to test
+- ✅ Admin can update an event.
+- ✅ Admin can delete an event.
+- ✅ Reject duplicate event codes during updates.
+- ✅ Normal users cannot update or delete events.
+- ✅ Return an error for nonexistent events.
+Milestone 7 – Add Seats
+What to build
+- Allow admins to increase available seats.
+- Validate the additional seat quantity.
+API
+
+POST /api/events/:id/add-seats
+
+Request body
+{
+  "seats": 50
+}
+
+What to test
+- ✅ Increase available seats correctly.
+- ✅ Reject negative, zero and decimal values.
+- ✅ Normal users cannot add seats.
+- ✅ Reject nonexistent events.
+- ✅ Allow adding seats to sold-out events.
+Milestone 8 – Book Tickets
+This is the most important milestone because it contains the main business logic.
+
+What to build
+- Create the bookings table.
+- Validate the requested ticket quantity.
+- Check event availability and starting time.
+- Calculate the total price.
+- Reduce available seats.
+- Save the confirmed booking.
+- Use a database transaction to prevent overselling.
+API
+
+POST /api/events/:id/book
+
+Request body
+{
+  "tickets": 2
+}
+
+What to test
+- ✅ Successfully book available tickets.
+- ✅ Reduce available seats correctly.
+- ✅ Calculate the correct total price.
+- ✅ Reject zero, negative and decimal ticket quantities.
+- ✅ Reject quantities greater than available seats.
+- ✅ Reject bookings for started events.
+- ✅ Failed bookings must leave available seats unchanged.
+- ✅ Simultaneous requests must not oversell tickets.
+- ✅ Preserve the original booking price when an admin changes the event price.
+Milestone 9 – My Bookings
+What to build
+- Fetch bookings belonging to the logged-in user.
+- Display event details, ticket quantity, total price, booking date and status.
+API
+
+GET /api/bookings/me
+
+What to test
+- ✅ Users can view their own bookings.
+- ✅ Users cannot view another user's bookings.
+- ✅ Return an empty array for users without bookings.
+- ✅ Display confirmed and cancelled bookings.
+- ✅ Bookings remain available after a server restart.
+Milestone 10 – Cancel Booking
+What to build
+- Verify booking ownership.
+- Check whether the event has started.
+- Change booking status to cancelled.
+- Restore available seats.
+- Use a database transaction for cancellation.
+API
+
+POST /api/bookings/:id/cancel
+
+What to test
+- ✅ Successfully cancel a confirmed booking.
+- ✅ Restore the correct number of seats.
+- ✅ Prevent cancellation by another user.
+- ✅ Prevent double cancellation.
+- ✅ Prevent cancellation after the event starts.
+- ✅ Reject nonexistent bookings.
+- ✅ Simultaneous cancellation requests must restore seats only once.
+
+3. Database Design
+We need three main tables.
+Users	Events	Bookings
+id	id	id
+name	event_code	user_id
+email	name	event_id
+password_hash	venue	tickets
+role	category	total_price
+created_at	date_time	booked_at
+	ticket_price	status
+	available_seats	
+
+
+Store monetary values in integer paise to avoid decimal calculation errors.
+4. Suggested Folder Structure
+event-ticket-booking/
+├── server/
+│   ├── config/
+│   │   └── database.ts
+│   ├── controllers/
+│   ├── routes/
+│   ├── services/
+│   ├── middleware/
+│   ├── app.ts
+│   └── index.ts
+├── tests/
+│   ├── auth.test.ts
+│   ├── events.test.ts
+│   └── bookings.test.ts
+├── frontend/
+├── prompts/
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
+
+5. TDD Workflow
+Follow these three steps for every milestone.
+Phase	What to do
+🔴 Red	Write a test and run it to confirm it fails.
+🟢 Green	Write the minimum code required to pass the test.
+🔵 Refactor	Improve the code and ensure all tests still pass.
+
+
+For example, during registration, your Git commits could follow this sequence.
+git commit -m "test: add failing test for user registration"
+
+git commit -m "feat: implement user registration"
+
+git commit -m "refactor: extract registration validation logic"
+
+Include the required AI co-author trailer on every AI-assisted commit, as specified in the assessment.
+6. Frontend Development
+Build each frontend feature alongside its corresponding backend milestone.
+Milestone	Frontend component
+1	Register page
+2	Login page
+3	Add Event form
+4	Event dashboard
+5	Search and filter section
+6	Edit and Delete Event controls
+7	Add Seats form
+8	Ticket booking modal
+9	My Bookings page
+10	Cancel Booking button
+
+y recommendation: Start with Milestone 1 and complete one feature at a time. Write the failing test first, implement the feature, verify it and commit your changes before moving forward.
+
+Also, preserve every assessment-related AI conversation in the prompts/ folder as required by Incubyte, and document your AI usage in the README.
+
+export class HttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export function requiredText(value: unknown, label: string, max = 120) {
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > max) {
+    throw new HttpError(400, label + ' must contain 1–' + max + ' characters.');
+  }
+  return value.trim();
+}
+
+export function emailAddress(value: unknown) {
+  const email = requiredText(value, 'Email', 254).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, 'Enter a valid email.');
+  return email;
+}
+
+export function passwordText(value: unknown) {
+  if (typeof value !== 'string' || value.length < 8 || value.length > 128) {
+    throw new HttpError(400, 'Password must contain 8–128 characters.');
+  }
+  return value;
+}
+
+export const maxSeats = 1_000_000;
+
+export function count(value: unknown, label: string, min = 1) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > maxSeats) {
+    throw new HttpError(400, label + ' must be a whole number between ' + min + ' and ' + maxSeats + '.');
+  }
+  return value;
+}
+
+export function cents(value: unknown) {
+  if (typeof value !== 'number' || !/^\d+(\.\d{1,2})?$/.test(String(value)) || value > 1_000_000) {
+    throw new HttpError(400, 'Price must be between 0 and 1,000,000 with at most two decimal places.');
+  }
+  return Math.round(value * 100);
+}
+
+export function timestamp(value: unknown) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(value)) {
+    throw new HttpError(400, 'Use an ISO UTC date and time.');
+  }
+  const time = Date.parse(value);
+  if (!Number.isFinite(time) || ) {
+    throw new HttpError(400, 'Enter a valid date and time.');
+  }
+  return time;
+}
+
+export function eventInput(body: Record<string, unknown> = {}) {
+  return [
+    requiredText(body.code, 'Event code', 30).toUpperCase(), requiredText(body.name, 'Event name'),
+    requiredText(body.venue, 'Venue'), requiredText(body.category, 'Category', 60),
+    timestamp(body.startsAt), cents(body.price), count(body.seats, 'Seats', 0),
+  ] as const;
+}
+
+export function optionalPrice(value: unknown, fallback: number) {
+  if (value === undefined) return fallback;
+  if (typeof value !== 'string' || !/^\d+(\.?$/.test(value)) {
+    throw new HttpError(400, 'Enter a valid price filter.');
+  }
+  return cents(Number(value));
+}
+
+export function dateBound(value: unknown, end: boolean) {
+  if (value === undefined) return end ? Number.MAX_SAFE_INTEGER : Number.MIN_SAFE_INTEGER;
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return timestamp(value + (end ? 'T23:59:59.999Z' : 'T00:00:00Z'));
+  }
+  return timestamp(value);
+}
+,,Here’s the code I ran, the command I used, and the exact error. Explain what caused the error in simple English. Show me the smallest fix and how to verify it.
+There are two syntax errors in your code.
+1. Error in timestamp() function
+Your code
+if (!Number.isFinite(time) || ) {
+Cause
+The || (logical OR) operator expects another condition on its right side, but you left it empty.
+Smallest fix
+Remove the unnecessary ||.
+if (!Number.isFinite(time)) {
+  throw new HttpError(400, 'Enter a valid date and time.');
+}
+2. Error in optionalPrice() function
+Your code
+if (typeof value !== 'string' || !/^\d+(\.?$/.test(value)) {
+Cause
+Your regular expression (Regex) is incomplete. You opened a parenthesis ( but didn't close it properly.
+Smallest fix
+if (typeof value !== 'string' || !/^\d+(\.\d{1,2})?$/.test(value)) {
+  throw new HttpError(400, 'Enter a valid price filter.');
+}
+This regex accepts prices with up to two decimal places.
+Input	Result
+"100"	Valid
+"100.5"	Valid
+"100.50"	Valid
+"100.555"	Invalid
+"abc"	Invalid
+"-100"	Invalid
+
+
+to verify
+Run the TypeScript compiler from your project directory.
+npx tsc --noEmit
+If there are no compilation errors, run your automated tests.
+npm test
+You can also verify these functions using simple examples.
+console.log(timestamp("2027-01-10T10:00:00Z"));
+console.log(optionalPrice("100.50", 0));
+console.log(optionalPrice(undefined, 0));
+Expected output:
+1799575200000
+10050
+0
+The first result is a Unix timestamp in milliseconds, and the second is the price converted into cents.
+
+Note: The command and exact error message weren't included in your message, but these two syntax errors are clearly visible in the supplied code.
+
+I’ve attached the code for my event search route. Can you explain how the minPrice and maxPrice filters work? Start with the query parameters, then explain how optionalPrice() converts them to cents and how SQLite uses them in price_cents BETWEEN ? AND ?.
+
+Walk me through what happens when a price filter is omitted or set to 0, 12.50, or 12.345. If I search with minPrice=10&maxPrice=20, will events priced exactly at 10 and 20 appear if they meet the other filters?
+
+Explain it in simple English with one example request. If you need to see the implementation of optionalPrice(), ask me for validation.ts.
+Worked for 16s
+1. How query parameters work
+Suppose you send this request:
+GET /api/events/search?minPrice=10&maxPrice=20
+Here, the user wants to see events with ticket prices between 10 and 20.
+
+Express receives these values as strings.
+req.query.minPrice // "10"
+req.query.maxPrice // "20"
+Your search route passes them to optionalPrice().
+const min = optionalPrice(req.query.minPrice, 0);
+const max = optionalPrice(req.query.maxPrice, 100_000_000);
+The second argument is the default value used when a filter is missing.
+2. How optionalPrice() works
+Using the corrected function from your earlier code:
+export function optionalPrice(value: unknown, fallback: number) {
+  if (value === undefined) return fallback;
+
+  if (typeof value !== 'string' || !/^\d+(\.\d{1,2})?$/.test(value)) {
+    throw new HttpError(400, 'Enter a valid price filter.');
+  }
+
+  return cents(Number(value));
+}
+et's understand it step by step.
+Step 1 – Check whether the value is missing
+if (value === undefined) return fallback;
+
+If the user doesn't provide a price filter, the function returns its default value.
+Step 2 – Validate the price
+/^\d+(\.\d{1,2})?$/
+
+This regular expression allows whole numbers and prices with up to two decimal places.
+Step 3 – Convert the price into cents
+return cents(Number(value));
+
+First, Number() converts the string into a number. Then cents() multiplies it by 100 and rounds the result.
+Math.round(value * 100);
+
+For example, 12.50 becomes 1250 cents.
+
+Storing prices as integers helps avoid floating-point calculation errors.
+3. What happens with different inputs?
+Input	Behaviour	Result
+Omitted minPrice	Returns default minimum	0 cents
+Omitted maxPrice	Returns default maximum	100,000,000 cents
+"0"	Valid price	0 cents
+"12.50"	Valid price	1,250 cents
+"12.345"	More than two decimal places	400 Error
+
+
+Notice that "0" is a valid input because the function specifically checks for undefined.
+4. How SQLite filters the events
+Your SQL query contains:
+AND price_cents BETWEEN ? AND ?
+
+The two ? placeholders receive the minimum and maximum prices in cents.
+
+For our example request:
+min = 1000;
+max = 2000;
+
+SQLite effectively checks:
+AND price_cents BETWEEN 1000 AND 2000
+
+This is equivalent to:
+AND price_cents >= 1000
+AND price_cents <= 2000
+
+5. Will prices exactly equal to 10 and 20 appear?
+Yes. SQLite's BETWEEN operator includes both boundary values.
+
+Assuming all other filters match:
+Event	Ticket price	Stored cents	Included?
+Event A	9.99	999	❌ No
+Event B	10.00	1000	✅ Yes
+Event C	12.50	1250	✅ Yes
+Event D	15.00	1500	✅ Yes
+Event E	20.00	2000	✅ Yes
+Event F	20.01	2001	❌ No
+
+
+Your route also handles an invalid price range.
+if (from > to || min > max)
+  throw new HttpError(400, "Range start must be at or below range end.");
+
+If the minimum price is greater than the maximum price, the server returns a 400 Bad Request error before executing the SQL query.
+
+In simple words: Express receives the prices, optionalPrice() validates them, cents() converts them into integers, and SQLite finds all matching events within the inclusive price range.

@@ -4,7 +4,7 @@ Gather is a full-stack React SPA for discovering upcoming events, reserving tick
 
 ## Prerequisites
 
-- Node.js 24 or later, npm and Git.
+- Node.js 22.17+ (22.x) or 24+, npm and Git.
 - Windows PowerShell or a terminal on macOS/Linux.
 
 ## Run locally
@@ -71,6 +71,7 @@ SQLite write transactions keep inventory and booking changes together. Booking v
 ```sh
 npm test
 npm run coverage
+npm run typecheck
 npm run build
 ```
 

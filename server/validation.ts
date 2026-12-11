@@ -53,7 +53,7 @@ export function timestamp(value: unknown) {
   return time;
 }
 
-export function eventInput(body = {}) {
+export function eventInput(body: Record<string, unknown> = {}) {
   return [
     requiredText(body.code, 'Event code', 30).toUpperCase(), requiredText(body.name, 'Event name'),
     requiredText(body.venue, 'Venue'), requiredText(body.category, 'Category', 60),
